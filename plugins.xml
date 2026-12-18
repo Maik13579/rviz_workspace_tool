@@ -1,0 +1,6 @@
+<library path="rviz_workspace_tool">
+  <class name="rviz_workspace_tool/WorkspaceTool"
+         type="rviz_workspace_tool::WorkspaceTool" base_class_type="rviz_common::Tool">
+    <description>Workspaces (W). Tap Load, Save (S), or Delete (D), then choose a slot (1–9 or 0).</description>
+  </class>
+</library>

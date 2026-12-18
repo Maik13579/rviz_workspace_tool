@@ -1,0 +1,17 @@
+name: ROS 2 Humble
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/ros2.yml
+    with:
+      rosdistro: humble

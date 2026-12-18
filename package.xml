@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>rviz_workspace_tool</name>
+  <version>0.1.0</version>
+  <description>Keyboard workspace snapshots inside a single RViz configuration.</description>
+  <maintainer email="maik.knof@rwu.de">Maik Knof</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>pluginlib</depend>
+  <depend>rviz_common</depend>
+  <depend>qt-base-dev</depend>
+  <exec_depend>rviz_default_plugins</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

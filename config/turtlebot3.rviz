@@ -1,0 +1,180 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Help Height: 0
+    Property Tree Widget:
+      Splitter Ratio: 0.6
+Visualization Manager:
+  Name: root
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+    Background Color: &nav_color 22; 34; 49
+  Displays: &navigation
+    - &robot
+      Class: rviz_default_plugins/RobotModel
+      Name: TurtleBot3
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Alpha: 0.9
+      Draw Behind: true
+      Topic:
+        Value: /map
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: rviz_default_plugins/Map
+      Name: Global costmap
+      Enabled: true
+      Alpha: 0.65
+      Color Scheme: costmap
+      Draw Behind: false
+      Topic:
+        Value: /global_costmap/costmap
+        Depth: 1
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+      Update Topic:
+        Value: /global_costmap/costmap_updates
+    - Class: rviz_default_plugins/Path
+      Name: Global plan
+      Enabled: true
+      Topic:
+        Value: /plan
+      Line Style: Billboards
+      Line Width: 0.045
+      Color: 13; 180; 122
+      Offset: {X: 0, Y: 0, Z: 0.04}
+    - Class: rviz_default_plugins/LaserScan
+      Name: Lidar
+      Enabled: true
+      Topic: &scan
+        Value: /scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 5
+      Color Transformer: FlatColor
+      Color: 255; 77; 51
+      Style: Points
+      Size (Pixels): 4
+  Views:
+    Current: &overhead
+      Class: rviz_default_plugins/TopDownOrtho
+      Target Frame: <Fixed Frame>
+      Scale: 95
+      Angle: 0
+      X: -0.1
+      Y: 0
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_workspace_tool/WorkspaceTool
+      Workspaces:
+        - Slot: 1
+          Name: Navigation
+          Capture: &scene
+            Display list: true
+            Display visibility: true
+            Display properties: true
+            Panel visibility: true
+            Camera: true
+            Fixed Frame: true
+            Background Color: true
+          Fixed Frame: map
+          Background Color: *nav_color
+          Camera: *overhead
+          Displays: *navigation
+          Panels: &sidebar
+            - {Name: Displays, Visible: true}
+        - Slot: 2
+          Name: Robot close-up
+          Capture: *scene
+          Fixed Frame: base_footprint
+          Background Color: 29; 46; 63
+          Camera:
+            Class: rviz_default_plugins/Orbit
+            Target Frame: <Fixed Frame>
+            Distance: 0.85
+            Pitch: 0.48
+            Yaw: 5.55
+            Focal Point: {X: -0.06, Y: 0, Z: 0.10}
+          Displays:
+            - *robot
+            - Class: rviz_default_plugins/Grid
+              Name: Floor
+              Enabled: true
+              Cell Size: 0.10
+              Plane Cell Count: 26
+              Color: 113; 167; 189
+              Alpha: 0.48
+          Panels:
+            - {Name: Displays, Visible: false}
+        - Slot: 3
+          Name: Local obstacles
+          Capture: *scene
+          Fixed Frame: odom
+          Background Color: 15; 26; 40
+          Camera:
+            Class: rviz_default_plugins/Orbit
+            Target Frame: base_footprint
+            Distance: 4.5
+            Pitch: 0.9
+            Yaw: 3.75
+            Focal Point: {X: 0, Y: 0, Z: 0}
+          Displays:
+            - *robot
+            - Class: rviz_default_plugins/Grid
+              Name: Floor
+              Enabled: true
+              Cell Size: 0.25
+              Plane Cell Count: 32
+              Reference Frame: base_footprint
+              Color: 92; 143; 163
+              Alpha: 0.4
+            - Class: rviz_default_plugins/Map
+              Name: Local costmap
+              Enabled: true
+              Color Scheme: costmap
+              Alpha: 0.85
+              Draw Behind: true
+              Topic:
+                Value: /local_costmap/costmap
+                Depth: 1
+                Durability Policy: Transient Local
+                Reliability Policy: Reliable
+              Update Topic:
+                Value: /local_costmap/costmap_updates
+            - Class: rviz_default_plugins/Polygon
+              Name: Footprint
+              Enabled: true
+              Topic:
+                Value: /local_costmap/published_footprint
+              Color: 82; 255; 187
+            - Class: rviz_default_plugins/LaserScan
+              Name: Lidar
+              Enabled: true
+              Topic: *scan
+              Color Transformer: FlatColor
+              Color: 255; 178; 48
+              Style: Spheres
+              Size (m): 0.045
+          Panels: *sidebar
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic: {Value: /initialpose}
+Window Geometry:
+  Width: 1120
+  Height: 700
+  X: 0
+  Y: 0
+  Hide Left Dock: false
+  Hide Right Dock: false

@@ -1,0 +1,153 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+    Help Height: 0
+    Property Tree Widget:
+      Expanded: [/Racks1]
+      Splitter Ratio: 0.6
+Visualization Manager:
+  Name: root
+  Enabled: true
+  Global Options:
+    Fixed Frame: map
+    Background Color: &night 18; 32; 48
+  Displays: &warehouse
+    - Class: rviz_default_plugins/Grid
+      Name: Floor
+      Enabled: true
+      Cell Size: 0.5
+      Plane Cell Count: 24
+      Color: 100; 159; 181
+      Alpha: 0.28
+    - Class: rviz_common/Group
+      Name: Racks
+      Enabled: true
+      Displays:
+        - Class: rviz_default_plugins/Grid
+          Name: North
+          Enabled: true
+          Plane: YZ
+          Cell Size: 0.75
+          Plane Cell Count: 2
+          Normal Cell Count: 8
+          Offset: {X: 0, Y: 2.25, Z: 0.75}
+          Color: 59; 216; 194
+          Alpha: 1
+          Line Style: {Value: Lines}
+        - Class: rviz_default_plugins/Grid
+          Name: South
+          Enabled: true
+          Plane: YZ
+          Cell Size: 0.75
+          Plane Cell Count: 2
+          Normal Cell Count: 8
+          Offset: {X: 0, Y: -2.25, Z: 0.75}
+          Color: 93; 159; 249
+          Alpha: 1
+          Line Style: {Value: Lines}
+    - &dock
+      Class: rviz_default_plugins/Grid
+      Name: Dock
+      Enabled: true
+      Plane Cell Count: 1
+      Cell Size: 1.5
+      Offset: {X: 0, Y: 0, Z: 0.02}
+      Color: 255; 182; 69
+      Alpha: 1
+      Line Style: {Value: Lines}
+    - &origin
+      Class: rviz_default_plugins/Axes
+      Name: Origin
+      Enabled: true
+      Length: 0.6
+      Radius: 0.025
+  Views:
+    Current: &overview
+      Class: rviz_default_plugins/Orbit
+      Target Frame: <Fixed Frame>
+      Distance: 11
+      Pitch: 0.68
+      Yaw: 5.35
+      Focal Point: {X: 0, Y: 0, Z: 0.55}
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_workspace_tool/WorkspaceTool
+      Workspaces:
+        - Slot: 1
+          Name: Warehouse
+          Capture: &scene
+            Display list: true
+            Display visibility: true
+            Display properties: true
+            Panel visibility: true
+            Camera: true
+            Background Color: true
+          Displays: *warehouse
+          Camera: *overview
+          Background Color: *night
+          Panels: &sidebar
+            - {Name: Displays, Visible: true}
+        - Slot: 2
+          Name: Floor plan
+          Capture: *scene
+          Displays: *warehouse
+          Camera:
+            Class: rviz_default_plugins/TopDownOrtho
+            Target Frame: <Fixed Frame>
+            Scale: 78
+            Angle: 0
+            X: 0
+            Y: 0
+          Background Color: 27; 43; 66
+          Panels:
+            - {Name: Displays, Visible: false}
+        - Slot: 3
+          Name: Dock detail
+          Capture: *scene
+          Displays:
+            - Class: rviz_default_plugins/Grid
+              Name: Floor
+              Enabled: true
+              Cell Size: 0.1
+              Plane Cell Count: 40
+              Color: 150; 156; 197
+              Alpha: 0.4
+            - *dock
+            - *origin
+          Camera:
+            Class: rviz_default_plugins/Orbit
+            Target Frame: <Fixed Frame>
+            Distance: 2.8
+            Pitch: 0.71
+            Yaw: 5.05
+            Focal Point: {X: 0, Y: 0, Z: 0.12}
+          Background Color: 39; 32; 55
+          Panels: *sidebar
+        - Slot: 6
+          Name: Aisle camera
+          Capture: {Camera: true}
+          Camera:
+            Class: rviz_default_plugins/Orbit
+            Target Frame: <Fixed Frame>
+            Distance: 7
+            Pitch: 0.18
+            Yaw: 3.14159
+            Focal Point: {X: 0, Y: 0, Z: 0.35}
+        - Slot: 7
+          Name: Hide panels
+          Capture: {Panel visibility: true}
+          Panels:
+            - {Name: Displays, Visible: false}
+        - Slot: 8
+          Name: Show displays
+          Capture: {Panel visibility: true}
+          Panels: *sidebar
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+Window Geometry:
+  Width: 1200
+  Height: 800
+  Hide Left Dock: false
+  Hide Right Dock: false
