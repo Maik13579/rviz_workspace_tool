@@ -39,8 +39,13 @@ jobs:
 
       - name: Install dependencies
         run: |
-          source "/opt/ros/$ROS_DISTRO/setup.bash"
           apt-get update
+          # Rolling RViz can require newer class_loader and rcpputils libraries
+          # than those already installed in the ros-base image.
+          if [[ "$ROS_DISTRO" == rolling ]]; then
+            DEBIAN_FRONTEND=noninteractive apt-get upgrade -y
+          fi
+          source "/opt/ros/$ROS_DISTRO/setup.bash"
           rosdep update --rosdistro "$ROS_DISTRO"
           rosdep install --from-paths /root/ros2_ws/src -iy --rosdistro "$ROS_DISTRO"
 
