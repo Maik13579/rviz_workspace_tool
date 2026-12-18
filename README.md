@@ -31,8 +31,10 @@ rviz2 -d "$(ros2 pkg prefix --share rviz_workspace_tool)/config/workspaces.rviz"
 ```
 
 Press **W 2** for the floor plan, **W 3** to inspect the dock, then **W 1**
-to restore the warehouse racks. **W 6** changes only the camera. **W 7**
-hides the Displays panel and **W 8** brings it back.
+to restore the warehouse racks and original toolbar. The floor plan and dock
+both include **Publish Point**, configured for `/floor_point` and `/dock_point`
+respectively. **W 6** changes only the camera. **W 7** hides the Displays
+panel and **W 8** brings it back.
 
 ## Save your own workspaces
 
@@ -60,8 +62,15 @@ Switching away leaves the saved snapshot unchanged.
 - **Display visibility** and **Display properties** control changes to existing
   displays. WS matches by group, name and class, then by topic and list order
   for duplicates.
+- **Tool list** adds missing tools, removes extra tools and restores toolbar
+  order. Matching tools stay loaded. WS itself stays available, and switching
+  workspaces returns you to the default tool.
+- **Tool properties** restores settings such as the Publish Point topic.
+  Select this alone to update matching tools without changing the toolbar.
+  With only **Tool list** selected, new tools use their defaults.
 - **Panel visibility** and **Panel placement** show, hide and arrange existing
   panels. Panel plugins stay loaded. If a panel is missing or the Qt major
   version changes, WS falls back to restoring dock areas.
 - **Camera**, **Fixed Frame** and **Background Color** can each be restored
-  independently. For a camera shortcut, select only **Camera** when saving.
+  independently. For a camera shortcut, choose **Disable all** and then
+  select **Camera** when saving.

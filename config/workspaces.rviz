@@ -79,10 +79,18 @@ Visualization Manager:
             Display list: true
             Display visibility: true
             Display properties: true
+            Tool list: true
+            Tool properties: true
             Panel visibility: true
             Camera: true
             Background Color: true
           Displays: *warehouse
+          Tools:
+            - {Class: rviz_default_plugins/MoveCamera}
+            - {Class: rviz_default_plugins/Interact}
+            - {Class: rviz_default_plugins/Select}
+            - {Class: rviz_default_plugins/FocusCamera}
+            - {Class: rviz_default_plugins/Measure}
           Camera: *overview
           Background Color: *night
           Panels: &sidebar
@@ -91,6 +99,13 @@ Visualization Manager:
           Name: Floor plan
           Capture: *scene
           Displays: *warehouse
+          Tools:
+            - {Class: rviz_default_plugins/MoveCamera}
+            - {Class: rviz_default_plugins/Measure}
+            - {Class: rviz_default_plugins/Select}
+            - Class: rviz_default_plugins/PublishPoint
+              Topic: {Value: /floor_point}
+              Single click: true
           Camera:
             Class: rviz_default_plugins/TopDownOrtho
             Target Frame: <Fixed Frame>
@@ -114,6 +129,12 @@ Visualization Manager:
               Alpha: 0.4
             - *dock
             - *origin
+          Tools:
+            - {Class: rviz_default_plugins/MoveCamera}
+            - Class: rviz_default_plugins/PublishPoint
+              Topic: {Value: /dock_point}
+              Single click: false
+            - {Class: rviz_default_plugins/Measure}
           Camera:
             Class: rviz_default_plugins/Orbit
             Target Frame: <Fixed Frame>

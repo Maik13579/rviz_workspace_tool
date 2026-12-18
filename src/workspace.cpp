@@ -82,6 +82,7 @@ Properties editableChildren(Property * parent)
   }
   return children;
 }
+}  // namespace
 
 bool matches(const Config & current, const Config & saved)
 {
@@ -103,6 +104,8 @@ bool matches(const Config & current, const Config & saved)
   return true;
 }
 
+namespace
+{
 void applyProperty(QPointer<Property> property, const Config & saved)
 {
   if (!property || !saved.isValid()) {return;}
@@ -415,6 +418,7 @@ QPointer<Property> globalOption(DisplayGroup * root, const QString & name)
 
 void Scene::capture(Config workspace) const
 {
+  captureTools(workspace);
   auto * root = context->getRootDisplayGroup();
   auto * views = context->getViewManager();
   if (root && capturesDisplays(workspace)) {
@@ -442,6 +446,8 @@ QString Scene::apply(const Config & workspace) const
   auto * root = context->getRootDisplayGroup();
   auto * views = context->getViewManager();
   QStringList notes;
+  const auto tool_note = applyTools(workspace);
+  if (!tool_note.isEmpty()) {notes << tool_note;}
   for (const QString & name : {QString("Fixed Frame"), QString("Background Color")}) {
     auto value = workspace.mapGetChild(name);
     if (includes(workspace, name) && value.isValid()) {

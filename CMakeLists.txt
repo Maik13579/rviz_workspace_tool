@@ -8,6 +8,7 @@ find_package(rviz_common REQUIRED)
 add_library(${PROJECT_NAME} SHARED
   src/workspace.cpp
   src/workspace_tool.cpp
+  src/workspace_tools.cpp
   src/workspace_ui.cpp)
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_17)
 # RViz exports the matching Qt Widgets target on both Qt 5 and Qt 6.

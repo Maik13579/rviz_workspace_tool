@@ -111,12 +111,16 @@ void WorkspaceTool::load(const Config & config)
 {
   Tool::load(config);
   workspaces_ = readWorkspaces(config);
+  // RViz loads tools sequentially. Wait for the rest of the toolbar.
+  const auto order = config.mapGetChild("Toolbar order");
+  QTimer::singleShot(0, this, [this, order]() {scene().restoreToolbarOrder(order);});
 }
 
 void WorkspaceTool::save(Config config) const
 {
   Tool::save(config);
   writeWorkspaces(config, workspaces_);
+  if (context_) {scene().saveToolbarOrder(config);}
 }
 }  // namespace rviz_workspace_tool
 

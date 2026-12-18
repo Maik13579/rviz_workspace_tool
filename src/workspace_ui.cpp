@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <exception>
+#include <iterator>
 #include <QCheckBox>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -173,21 +174,37 @@ void WorkspaceTool::saveSlot(int number)
   name->selectAll();
   layout->addWidget(name);
   layout->addSpacing(6);
-  layout->addWidget(new QLabel("Settings to restore"));
+  auto * settings = new QHBoxLayout();
+  settings->addWidget(new QLabel("Settings to restore"), 1);
+  layout->addLayout(settings);
   auto * buttons = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, dialog);
   auto * save_button = buttons->button(QDialogButtonBox::Save);
   if (overwrite) {save_button->setText("Overwrite");}
   for (auto * button : buttons->buttons()) {button->setMinimumSize(108, 44);}
 
   QList<QCheckBox *> boxes;
+  auto * choices = new QGridLayout();
+  constexpr int rows = (std::size(options) + 1) / 2;
   for (const auto * option : options) {
     auto * box = new OptionBox(option, dialog);
     box->setObjectName(option);
-    if (box->text() == "Display list") {box->setText("Display list (add, remove and reorder)");}
+    if (box->text() == "Display list" || box->text() == "Tool list") {
+      box->setText(box->text() + " (add, remove and reorder)");
+    }
     box->setMinimumHeight(40);
     box->setChecked(!overwrite || includes(previous, option));
-    layout->addWidget(box);
+    choices->addWidget(box, boxes.size() % rows, boxes.size() / rows);
     boxes.append(box);
+  }
+  layout->addLayout(choices);
+  for (const bool checked : {true, false}) {
+    auto * button = new QPushButton(checked ? "Enable all" : "Disable all", dialog);
+    button->setMinimumSize(108, 44);
+    button->setAutoDefault(false);
+    connect(button, &QPushButton::clicked, dialog, [boxes, checked]() {
+      for (auto * box : boxes) {box->setChecked(checked);}
+    });
+    settings->addWidget(button);
   }
   auto validate = [boxes, save_button]() {
       save_button->setEnabled(std::any_of(boxes.begin(), boxes.end(),
